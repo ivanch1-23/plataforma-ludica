@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+{% block titulo %}{{ actividad.titulo }} - Plataforma lúdica{% endblock %}
+{% block contenido %}
+<main class="contenedor">
+  <h1>{{ actividad.titulo }}</h1>
+  <p class="subtitulo">{{ actividad.descripcion }}</p>
+
+  <section id="zona-juego" class="tarjeta" data-actividad-id="{{ actividad.id }}">
+    <p id="estado-progreso" class="ayuda">Cargando preguntas...</p>
+    <h2 id="enunciado" class="enunciado"></h2>
+    <div id="opciones" class="lista-opciones"></div>
+    <p id="retroalimentacion" class="retroalimentacion" aria-live="polite"></p>
+    <button id="btn-siguiente" type="button" class="boton boton-principal" hidden>Siguiente pregunta</button>
+  </section>
+
+  <section id="zona-resumen" class="tarjeta" hidden>
+    <h2>¡Actividad completada!</h2>
+    <p id="resumen-texto" class="subtitulo"></p>
+    <div class="enlaces">
+      <a class="boton boton-principal" href="/juego">Volver a actividades</a>
+    </div>
+  </section>
+
+  <p class="enlaces">
+    <a class="boton" href="/juego">Volver al listado</a>
+  </p>
+</main>
+<script src="/static/juego.js"></script>
+{% endblock %}

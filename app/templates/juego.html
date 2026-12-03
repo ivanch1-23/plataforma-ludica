@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block titulo %}Mis actividades - Plataforma lúdica{% endblock %}
+{% block contenido %}
+<main class="contenedor">
+  <div class="cabecera-nino">
+    <img src="/static/avatares/{{ nino.avatar }}.svg" alt="{{ nino.avatar }}" width="64" height="64">
+    <div>
+      <h1>¡Hola, {{ nino.alias }}!</h1>
+      <p class="subtitulo">Elige una actividad para practicar inglés.</p>
+    </div>
+  </div>
+
+  <section class="tarjeta lista-actividades">
+    {% for actividad in actividades %}
+    <div class="item-actividad">
+      <div class="info-actividad">
+        <strong>{{ actividad.orden }}. {{ actividad.titulo }}</strong>
+        {% if actividad.descripcion %}
+        <p class="ayuda">{{ actividad.descripcion }}</p>
+        {% endif %}
+      </div>
+      <a class="boton boton-principal" href="/juego/{{ actividad.id }}">Jugar</a>
+    </div>
+    {% else %}
+    <p>No hay actividades disponibles todavía.</p>
+    {% endfor %}
+  </section>
+
+  <form method="post" action="/salir" class="enlaces">
+    <button type="submit" class="boton">Salir</button>
+  </form>
+</main>
+{% endblock %}
