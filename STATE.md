@@ -4,8 +4,7 @@ Estado del proyecto. Léalo al iniciar cada sesión de trabajo y actualícelo al
 
 ## Estado actual
 
-Especificación del MVP (`specs/spec.md` y `specs/respuestas-cliente.md`), modelo de datos SQLModel (`app/modelos/__init__.py`, `app/db.py`, diagrama ER en `specs/plan.md`), API CRUD de actividades (`/api/actividades`) y carga inicial idempotente del curso de Inglés (`app/datos_iniciales.py`) terminados en la rama `taller-8/actividades`.
-Las 21 pruebas (`tests/test_inicio.py`, `tests/aceptacion/test_actividades.py` y `tests/aceptacion/test_datos_iniciales.py`) y `ruff check .` pasan sin errores. Pendiente commit/push, pull request en GitHub, verificación en Render y etiqueta `taller-8`.
+MVP completo, versión 1.0.0. Se implementaron la entrada del niño con sesión firmada, la pantalla de juego con revisión de respuestas en el servidor, la mecánica Racha diaria en módulo aislado (`app/servicios/mecanica.py`), el acceso del docente con PBKDF2-SHA256, el reporte de progreso y la documentación de la versión 1.0 (`README.md`). Las 77 pruebas de `pytest -v` y `ruff check .` pasan sin errores.
 
 ## Decisiones
 
@@ -17,7 +16,10 @@ Las 21 pruebas (`tests/test_inicio.py`, `tests/aceptacion/test_actividades.py` y
 | 2026-11-25 | Separar validaciones de entrada/salida en `app/esquemas.py` y lógica CRUD en `app/servicios/actividades.py` | Mantiene las rutas libres de lógica de negocio y garantiza respuestas 422 automáticas con Pydantic |
 | 2026-11-25 | Guardar `opciones` en columna JSON y eliminar preguntas desde el servicio en `PUT` y `DELETE` | Permite almacenar listas en SQLite/PostgreSQL y asegura consistencia sin depender de cascadas SQL |
 | 2026-11-25 | Verificar si existe al menos una `Clase` antes de insertar en `cargar_datos_iniciales` | Hace la carga inicial idempotente ante reinicios y redespliegues en Render |
+| 2026-12-03 | Usar `SessionMiddleware` de Starlette firmado con `SECRET_KEY` | Evita que el cliente manipule la sesión del niño o del docente |
+| 2026-12-03 | Evaluar respuestas en el servidor y guardar `Intento.fecha` en hora de Colombia (`Column(DateTime)`) | Impide exponer respuestas correctas antes de responder y evita desfases UTC en la racha diaria |
+| 2026-12-03 | Almacenar contraseñas con PBKDF2-SHA256 (600 000 iteraciones y sal de 16 bytes) desde `DOCENTE_CONTRASENA` | Protege las credenciales del docente sin escribir secretos en el código |
 
 ## Siguiente paso
 
-Taller 9: implementar la entrada del niño (código de clase, alias y avatar), la pantalla de juego con retroalimentación inmediata, el registro de intentos y el cálculo de la mecánica de Racha diaria junto con el progreso del docente.
+Publicar la etiqueta `v1.0` y, opcionalmente, implementar las actividades extra (columna de mecánica en el reporte y exportación a CSV).
