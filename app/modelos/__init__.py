@@ -56,3 +56,11 @@ class Intento(SQLModel, table=True):
     fecha: datetime = Field(
         default_factory=ahora_colombia, sa_column=Column(DateTime)
     )
+
+
+class Docente(SQLModel, table=True):
+    """Representa al usuario docente con contraseña almacenada como hash."""
+
+    id: int | None = Field(default=None, primary_key=True)
+    usuario: str = Field(unique=True)
+    hash_contrasena: str

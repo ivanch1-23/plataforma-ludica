@@ -3,7 +3,7 @@
 from fastapi import APIRouter, HTTPException, status
 
 from app.esquemas import ActividadEntrada, ActividadSalida
-from app.rutas.dependencias import SesionDep
+from app.rutas.dependencias import DocenteActualDep, SesionDep
 from app.servicios import actividades as servicio_actividades
 
 router = APIRouter(prefix="/api/actividades", tags=["Actividades"])
@@ -16,8 +16,11 @@ def listar_actividades(sesion: SesionDep):
 
 
 @router.post("", response_model=ActividadSalida, status_code=status.HTTP_201_CREATED)
-def crear_actividad(datos: ActividadEntrada, sesion: SesionDep):
+def crear_actividad(
+    datos: ActividadEntrada, sesion: SesionDep, docente: DocenteActualDep
+):
     """Crea una actividad con sus preguntas."""
+    _ = docente
     return servicio_actividades.crear_actividad(sesion, datos)
 
 
@@ -34,8 +37,14 @@ def obtener_actividad(actividad_id: int, sesion: SesionDep):
 
 
 @router.put("/{actividad_id}", response_model=ActividadSalida)
-def actualizar_actividad(actividad_id: int, datos: ActividadEntrada, sesion: SesionDep):
+def actualizar_actividad(
+    actividad_id: int,
+    datos: ActividadEntrada,
+    sesion: SesionDep,
+    docente: DocenteActualDep,
+):
     """Actualiza una actividad existente y reemplaza sus preguntas."""
+    _ = docente
     actividad = servicio_actividades.actualizar_actividad(sesion, actividad_id, datos)
     if actividad is None:
         raise HTTPException(
@@ -46,8 +55,11 @@ def actualizar_actividad(actividad_id: int, datos: ActividadEntrada, sesion: Ses
 
 
 @router.delete("/{actividad_id}", status_code=status.HTTP_204_NO_CONTENT)
-def eliminar_actividad(actividad_id: int, sesion: SesionDep):
+def eliminar_actividad(
+    actividad_id: int, sesion: SesionDep, docente: DocenteActualDep
+):
     """Elimina una actividad y sus preguntas asociadas."""
+    _ = docente
     eliminada = servicio_actividades.eliminar_actividad(sesion, actividad_id)
     if not eliminada:
         raise HTTPException(
