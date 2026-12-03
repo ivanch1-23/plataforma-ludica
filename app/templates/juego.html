@@ -10,6 +10,14 @@
     </div>
   </div>
 
+  <section class="tarjeta" style="margin-bottom: 16px;">
+    <dl class="datos">
+      <div><dt>Racha actual</dt><dd>{{ progreso.racha_actual }} día(s)</dd></div>
+      <div><dt>Racha más larga</dt><dd>{{ progreso.racha_mas_larga }} día(s)</dd></div>
+      <div><dt>Puntos acumulados</dt><dd>{{ progreso.puntos }} pts</dd></div>
+    </dl>
+  </section>
+
   <section class="tarjeta lista-actividades">
     {% for actividad in actividades %}
     <div class="item-actividad">

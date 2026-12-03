@@ -73,8 +73,14 @@
         duracion_segundos: duracionSegundos,
       }),
     });
+    const progresoRes = await fetch("/api/progreso");
+    let textoRacha = "";
+    if (progresoRes.ok) {
+      const prog = await progresoRes.json();
+      textoRacha = ` Racha actual: ${prog.racha_actual} día(s) | Racha más larga: ${prog.racha_mas_larga} | Puntos: ${prog.puntos}.`;
+    }
     zonaJuego.hidden = true;
-    resumenTexto.textContent = `Obtuviste ${aciertos} de ${preguntas.length} aciertos.`;
+    resumenTexto.textContent = `Obtuviste ${aciertos} de ${preguntas.length} aciertos.${textoRacha}`;
     zonaResumen.hidden = false;
   }
 
