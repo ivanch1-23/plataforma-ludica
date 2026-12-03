@@ -147,3 +147,18 @@ class IntentoSalida(BaseModel):
     total: int
     porcentaje: int
     fecha: datetime
+
+
+class DocenteIngresoEntrada(BaseModel):
+    """Credenciales de ingreso para el docente."""
+
+    usuario: str = Field(min_length=1)
+    contrasena: str = Field(min_length=1)
+
+
+class DocenteSalida(BaseModel):
+    """Representación pública del docente autenticado."""
+
+    model_config = ConfigDict(from_attributes=True)
+
+    usuario: str
