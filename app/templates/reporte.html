@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block titulo %}Reporte de progreso - Plataforma lúdica{% endblock %}
+{% block contenido %}
+<main class="contenedor contenedor-ancho">
+  <h1>Reporte de progreso</h1>
+  <p class="subtitulo">Avance de los estudiantes en la plataforma.</p>
+
+  <section class="tarjeta" style="margin-bottom: 16px;">
+    <form method="get" action="/docente/reporte" class="buscador">
+      <input
+        type="text"
+        name="alias"
+        value="{{ alias_filtro }}"
+        placeholder="Buscar por alias..."
+        class="campo"
+      >
+      <button type="submit" class="boton boton-principal">Buscar</button>
+    </form>
+  </section>
+
+  <section class="tarjeta">
+    <div class="tabla-envoltura">
+      <table class="tabla-reporte">
+        <thead>
+          <tr>
+            <th>Avatar</th>
+            <th>Alias</th>
+            <th>Intentos</th>
+            <th>Actividades</th>
+            <th>Tiempo (min)</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for fila in filas %}
+          <tr>
+            <td>
+              <img src="/static/avatares/{{ fila.avatar }}.svg" alt="{{ fila.avatar }}" width="36" height="36">
+            </td>
+            <td>{{ fila.alias }}</td>
+            <td>{{ fila.intentos }}</td>
+            <td>{{ fila.actividades_completadas }}</td>
+            <td>{{ "%.1f"|format(fila.tiempo_juego_segundos / 60) }}</td>
+          </tr>
+          {% else %}
+          <tr>
+            <td colspan="5">No se encontraron niños con ese filtro.</td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <form method="post" action="/docente/salir" class="enlaces">
+    <button type="submit" class="boton">Salir</button>
+  </form>
+</main>
+{% endblock %}

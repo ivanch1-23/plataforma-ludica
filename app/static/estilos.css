@@ -155,3 +155,15 @@ h1 {
 .retroalimentacion { min-height: 24px; font-weight: 700; margin: 16px 0 8px; }
 .retroalimentacion.correcta { color: #1b7f4c; }
 .retroalimentacion.incorrecta { color: #b42318; }
+
+.contenedor-ancho { max-width: 760px; }
+.buscador { display: flex; gap: 10px; }
+.buscador .boton { white-space: nowrap; }
+.tabla-envoltura { overflow-x: auto; }
+.tabla-reporte { width: 100%; border-collapse: collapse; text-align: left; }
+.tabla-reporte th, .tabla-reporte td {
+  padding: 10px 8px;
+  border-bottom: 1px solid #ede7fb;
+  vertical-align: middle;
+}
+.tabla-reporte th { color: var(--morado); font-weight: 700; }
