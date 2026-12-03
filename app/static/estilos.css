@@ -131,3 +131,27 @@ h1 {
   cursor: pointer;
   font-size: 0.9rem;
 }
+
+.cabecera-nino {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  text-align: left;
+  margin-bottom: 18px;
+}
+.lista-actividades { display: grid; gap: 14px; text-align: left; }
+.item-actividad {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding-bottom: 12px;
+  border-bottom: 2px solid #f2ecff;
+}
+.item-actividad:last-child { border-bottom: none; padding-bottom: 0; }
+.info-actividad p { margin: 4px 0 0; color: #6b5f80; }
+.enunciado { font-size: 1.25rem; margin: 12px 0 18px; }
+.lista-opciones { display: grid; gap: 10px; }
+.retroalimentacion { min-height: 24px; font-weight: 700; margin: 16px 0 8px; }
+.retroalimentacion.correcta { color: #1b7f4c; }
+.retroalimentacion.incorrecta { color: #b42318; }
