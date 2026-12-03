@@ -51,3 +51,4 @@ Cada vez que el agente se equivoque, escriba aquí la regla que evita repetir el
 - Las dependencias de FastAPI se declaran con `Annotated[Session, Depends(obtener_sesion)]`, porque Ruff rechaza `Depends` como valor por defecto (`B008`).
 - El campo `opciones` de `Pregunta` debe declararse con `Field(sa_column=Column(JSON))`, porque SQLModel no infiere un tipo SQL nativo para `list[str]`.
 - Los endpoints reciben esquemas de Pydantic dedicados (`app/esquemas.py`) en lugar de los modelos de tabla, para que FastAPI valide y devuelva código `422` automáticamente.
+- Los campos datetime se declaran con `sa_column=Column(DateTime)` y se guardan en hora de Colombia, porque SQLModel rechaza fechas sin zona horaria en otras columnas.
