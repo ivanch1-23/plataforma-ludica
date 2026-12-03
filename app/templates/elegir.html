@@ -1,0 +1,46 @@
+{% extends "base.html" %}
+{% block titulo %}Elige tu alias y avatar - Plataforma lúdica{% endblock %}
+{% block contenido %}
+<main class="contenedor">
+  <h1>{{ clase.nombre }}</h1>
+  <p class="subtitulo">Código: <strong>{{ clase.codigo }}</strong>. Elige tu alias y tu avatar.</p>
+
+  <section class="tarjeta">
+    {% if error %}
+    <p class="aviso-error" role="alert">{{ error }}</p>
+    {% endif %}
+    <form method="post" action="/entrar/{{ clase.codigo }}" class="formulario">
+      <fieldset class="grupo-opciones">
+        <legend class="etiqueta">1. ¿Quién eres?</legend>
+        <div class="lista-alias">
+          {% for nino in ninos %}
+          <label class="opcion-tarjeta">
+            <input type="radio" name="nino_id" value="{{ nino.id }}" required {% if loop.first %}checked{% endif %}>
+            <span>{{ nino.alias }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <fieldset class="grupo-opciones">
+        <legend class="etiqueta">2. Elige tu avatar</legend>
+        <div class="rejilla-avatares">
+          {% for avatar in avatares %}
+          <label class="opcion-avatar">
+            <input type="radio" name="avatar" value="{{ avatar }}" required {% if loop.first %}checked{% endif %}>
+            <img src="/static/avatares/{{ avatar }}.svg" alt="{{ avatar }}" width="56" height="56">
+            <span>{{ avatar|capitalize }}</span>
+          </label>
+          {% endfor %}
+        </div>
+      </fieldset>
+
+      <button type="submit" class="boton boton-principal">¡A jugar!</button>
+    </form>
+  </section>
+
+  <p class="enlaces">
+    <a class="boton" href="/entrar">Cambiar código de clase</a>
+  </p>
+</main>
+{% endblock %}

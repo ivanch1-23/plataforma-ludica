@@ -1,12 +1,15 @@
 """Páginas HTML de la aplicación."""
 
 from pathlib import Path
+from typing import Annotated
 
-from fastapi import APIRouter, Request
-from fastapi.responses import FileResponse, HTMLResponse
+from fastapi import APIRouter, Form, Request, status
+from fastapi.responses import FileResponse, HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 
 from app import proyecto
+from app.rutas.dependencias import SesionDep
+from app.servicios import ninos as servicio_ninos
 
 CARPETA_APP = Path(__file__).resolve().parent.parent
 plantillas = Jinja2Templates(directory=CARPETA_APP / "templates")
@@ -26,6 +29,79 @@ def inicio(request: Request):
             "version": proyecto.VERSION,
         },
     )
+
+
+@router.get("/entrar", response_class=HTMLResponse)
+def pagina_entrar(request: Request):
+    return plantillas.TemplateResponse(request, "entrar.html", {"error": None})
+
+
+@router.post("/entrar")
+def enviar_codigo_clase(codigo: Annotated[str, Form()]):
+    codigo_limpio = codigo.strip().upper()
+    return RedirectResponse(
+        url=f"/entrar/{codigo_limpio}", status_code=status.HTTP_303_SEE_OTHER
+    )
+
+
+@router.get("/entrar/{codigo}", response_class=HTMLResponse)
+def pagina_elegir(codigo: str, request: Request, sesion: SesionDep):
+    clase = servicio_ninos.obtener_clase_por_codigo(sesion, codigo)
+    if clase is None:
+        return plantillas.TemplateResponse(
+            request,
+            "entrar.html",
+            {"error": f"No encontramos ninguna clase con el código {codigo.upper()}."},
+        )
+    ninos = servicio_ninos.listar_ninos_por_clase(sesion, codigo) or []
+    return plantillas.TemplateResponse(
+        request,
+        "elegir.html",
+        {
+            "clase": clase,
+            "ninos": ninos,
+            "avatares": servicio_ninos.AVATARES_PERMITIDOS,
+            "error": None,
+        },
+    )
+
+
+@router.post("/entrar/{codigo}")
+def enviar_elegir(
+    codigo: str,
+    request: Request,
+    sesion: SesionDep,
+    nino_id: Annotated[int, Form()],
+    avatar: Annotated[str, Form()],
+):
+    if avatar not in servicio_ninos.AVATARES_PERMITIDOS:
+        clase = servicio_ninos.obtener_clase_por_codigo(sesion, codigo)
+        if clase is None:
+            return plantillas.TemplateResponse(
+                request,
+                "entrar.html",
+                {"error": "Código de clase no válido."},
+            )
+        ninos = servicio_ninos.listar_ninos_por_clase(sesion, codigo) or []
+        return plantillas.TemplateResponse(
+            request,
+            "elegir.html",
+            {
+                "clase": clase,
+                "ninos": ninos,
+                "avatares": servicio_ninos.AVATARES_PERMITIDOS,
+                "error": "Elige un avatar válido.",
+            },
+        )
+    nino = servicio_ninos.ingresar_nino(sesion, codigo, nino_id, avatar)
+    if nino is None:
+        return plantillas.TemplateResponse(
+            request,
+            "entrar.html",
+            {"error": "Código de clase o niño no válido."},
+        )
+    request.session["nino_id"] = nino.id
+    return RedirectResponse(url="/juego", status_code=status.HTTP_303_SEE_OTHER)
 
 
 @router.get("/sw.js")
